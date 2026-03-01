@@ -1,0 +1,41 @@
+<mujoco model="lekiwi eval scene">
+  <include file="lekiwi/packages/lekiwi_sim/lekiwi_sim/assets/lekiwi/lekiwi.xml"></include>
+
+  <statistic center="0.1 -0.01 0.05" extent="0.5"/>
+
+  <visual>
+    <headlight diffuse="0.8 0.8 0.8" ambient="0.4 0.4 0.4" specular="0.1 0.1 0.1"/>
+    <rgba haze="0.95 0.95 0.95 1"/>
+    <global azimuth="0" elevation="-20" offheight="640"/>
+  </visual>
+
+  <asset>
+    <!-- White/light gray sky -->
+    <texture type="skybox" builtin="gradient" rgb1="1.0 1.0 1.0" rgb2="0.85 0.85 0.85" width="512" height="3072"/>
+    <!-- Plain gray floor -->
+    <texture type="2d" name="groundplane" builtin="flat" rgb1="0.6 0.6 0.6" width="64" height="64"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" reflectance="0.05"/>
+    <!-- Light gray table -->
+    <texture type="2d" name="table_tex" builtin="flat" rgb1="0.75 0.75 0.75" width="64" height="64"/>
+    <material name="table_mat" texture="table_tex" reflectance="0.05"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
+    <geom name="floor" pos="0 0 -0.1" size="0 0 0.05" type="plane" material="groundplane"/>
+
+    <!-- Fixed overhead camera looking down at the workspace -->
+    <camera name="top" pos="0.2 0.0 0.45" euler="0 0 0" fovy="60" mode="fixed"/>
+
+    <!-- Table surface -->
+    <body name="table" pos="0.22 0.0 -0.005">
+      <geom name="table_top" type="box" size="0.15 0.15 0.005" material="table_mat" mass="10.0"/>
+    </body>
+
+    <!-- Single yellow cube -->
+    <body name="yellow_cube" pos="0.22 0.0 0.032">
+      <joint type="free"/>
+      <geom name="yellow_cube" type="box" size="0.016 0.016 0.016" rgba="1.0 0.85 0.0 1" mass="0.020"/>
+    </body>
+  </worldbody>
+</mujoco>

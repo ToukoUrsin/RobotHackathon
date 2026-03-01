@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+/tmp/
+checkpoints/
+sim/eval_videos/
+sim/dataset/
+sim/frames/
+sim/SO-ARM100/
+sim/lekiwi/
+.claude/
